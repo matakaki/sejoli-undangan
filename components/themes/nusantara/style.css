@@ -1,0 +1,94 @@
+.nusantara {
+  --invite-surface: #fffbf2;
+  container-type: inline-size;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.nus-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(300px, 52svh, 115cqw);
+  background: var(--invite-action) center 60% / cover;
+}
+.nus-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#130e0922, #160e0c56 62%, transparent 83%, #140e0b77);
+  backdrop-filter: blur(1.3px);
+}
+.nus-ground {
+  position: absolute;
+  inset: auto 12% 0 12%;
+  height: 9%;
+  background: radial-gradient(ellipse, #21161295, transparent 70%);
+}
+.nus-pair {
+  cursor: grab;
+  touch-action: pan-y;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  height: min(94%, 111cqw);
+  aspect-ratio: 1;
+}
+.nus-pair:active { cursor: grabbing; }
+.nus-pair canvas, .nus-still { width: 100%; height: 100%; }
+.nus-still { background: center / contain no-repeat; transition: transform .35s; transform-origin: 50% 30%; }
+.nus-still.close { transform: scale(1.39); }
+.nus-stage button, .nus-music button {
+  position: absolute;
+  top: 49%;
+  background: #20190eb0;
+  color: #fff9df;
+  border: 1px solid #fff7e475;
+  border-radius: 50%;
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+}
+.nus-stage button:disabled { opacity: .4; }
+.nus-prev { left: 2%; }
+.nus-next { right: 2%; }
+.nus-music { position: sticky; top: 12px; height: 0; z-index: 3; }
+.nus-music button { right: 12px; background: var(--invite-action); }
+.nus-music svg { width: 17px; }
+.nus-tools { display: flex; justify-content: center; gap: 16px; background: var(--invite-tint); }
+.nus-tools button { display: flex; align-items: center; gap: 7px; min-height: 43px; font-weight: 700; font-size: 12px; padding-inline: 7px; }
+.nus-tools svg { width: 17px; }
+.nus-salute {
+  position: absolute;
+  pointer-events: none;
+  left: 50%;
+  bottom: 9%;
+  translate: -50% 0;
+  padding: 8px 15px;
+  background: #fff9ec;
+  border-radius: 14px;
+  width: max-content;
+  max-width: 88%;
+  font: italic 18px Georgia, serif;
+  animation: nus-greeting 3s both;
+}
+@keyframes nus-greeting {
+  0%, 100% { opacity: 0; }
+  12%, 83% { opacity: 1; }
+}
+.nus-title { display: grid; justify-items: center; gap: 6px; padding: 20px 15px 26px; font-size: 13px; }
+.nus-title h1 { font: 400 9.4cqw/1.1 Georgia, serif; letter-spacing: -.045em; text-wrap: balance; }
+.nus-title h1 i { color: #996e32; }
+.nus-to { margin: 6px 0; }
+.nus-to strong { display: block; font-size: 16px; }
+.nus-title .invite-button { min-height: 44px; padding-inline: 21px; }
+.nus-info { font-size: 13px; margin: 0 6% 18px; border-block: 1px solid var(--invite-tint); padding: 10px; }
+.nus-info summary { font-weight: 750; }
+.nus-info p { margin-top: 8px; }
+.nusantara .invite-section:first-of-type { color: var(--invite-surface); background: var(--invite-action); padding-block: 38px; }
+.nusantara .countdown > div { color: var(--invite-ink); }
+@media (prefers-reduced-motion: reduce) {
+  .nus-still { transition: none; }
+}
+

@@ -1,0 +1,40 @@
+INSTRUKSI UNTUK V0
+Bangun antarmuka aplikasi web Mini SaaS Undangan Digital berdasarkan spesifikasi UI/UX dalam PRD ini. Prioritaskan kejelasan alur pengisian data, pratinjau langsung (live preview), dan tampilan ramah perangkat seluler (mobile-first).
+
+Komponen yang harus dibuat:
+1. Landing Page & Katalog Tema: Halaman utama ringkas dengan pratinjau kartu tema undangan, tombol "Coba Tema", dan alur masuk/daftar cepat.
+2. Dasbor Pengguna & Wizard Pembuat Undangan: Formulir bertahap (Data Mempelai, Waktu & Lokasi Acara, Galeri Foto, Amplop Digital) yang berdampingan dengan pratinjau layar ponsel secara langsung (split-screen preview).
+3. Halaman Pembayaran & Status Transaksi: Modal atau halaman checkout yang menampilkan rincian tagihan, pilihan metode pembayaran Duitku (Virtual Account & QRIS), nomor VA/kode QR, serta timer batas waktu bayar.
+4. Manajer Tamu & Generator Link WA: Tabel daftar tamu dengan input nama tamu, tombol salin tautan personal (domain.com/slug?to=Nama-Tamu), tombol kirim langsung ke WhatsApp, dan rekap status RSVP (Hadir / Tidak Hadir / Ragu).
+5. Tampilan Undangan Publik (Sisi Tamu): Halaman undangan responsif sesuai tema terpilih dengan sampul pembuka (cover gate bertuliskan nama tamu), hitung mundur acara, peta lokasi, dan formulir RSVP + ucapan.
+
+==================================================
+
+PRD: MINI SAAS UNDANGAN DIGITAL
+
+1. RINGKASAN PRODUK
+Platform web mandiri (self-service) yang memungkinkan calon pengantin membuat, membayar, dan menyebarkan undangan pernikahan digital berbasis tautan (slug) dalam hitungan menit tanpa bantuan admin.
+
+- Target Rilis: MVP dalam 3 minggu
+- Pengguna Utama: Calon Pengantin (Pembuat Undangan) dan Tamu Undangan
+- Metrik Utama (North Star): Jumlah undangan berbayar yang aktif dan dibagikan setiap minggu
+
+2. LATAR BELAKANG MASALAH
+Pembuatan undangan digital konvensional masih bergantung pada admin manual via WhatsApp: calon pengantin mengirim data mentah, menunggu proses input 1-2 hari, lalu meminta revisi berulang kali. Proses ini lambat dan membatasi kapasitas penjualan.
+
+Dengan alur self-service yang terhubung langsung ke payment gateway otomatis, calon pengantin dapat mengisi data sendiri, melihat hasilnya secara langsung, membayar via Virtual Account atau QRIS, dan langsung mendapatkan tautan aktif beserta generator pesan WhatsApp untuk tamu.
+
+3. TARGET PENGGUNA
+
+Pengguna Utama: Calon Pengantin (Creator)
+- Pasangan yang merencanakan pernikahan dalam 1-6 bulan ke depan.
+- Menginginkan undangan web yang bisa langsung jadi dan mudah disebarkan via WhatsApp dengan nama tamu yang terpersonalisasi.
+- Membutuhkan rekap kehadiran tamu (RSVP) secara otomatis untuk menghitung katering.
+
+Pengguna Sekunder: Tamu Undangan (Viewer)
+- Membuka tautan undangan melalui peramban ponsel (in-app browser WhatsApp, Chrome, Safari).
+- Membutuhkan informasi waktu, lokasi Google Maps, dan formulir konfirmasi kehadiran yang cepat tanpa perlu membuat akun atau mengunduh aplikasi.
+
+4. ALUR PENGGUNA UTAMA (CORE USER FLOW)
+1. Daftar / Masuk: Calon pengantin membuat akun menggunakan email/kata sandi atau Google OAuth.
+2. Pilih Tema & Isi Data Acara: Pengguna memilih salah satu templat desain, lalu mengisi data mempelai, jadwal akad/resepsi, koordinat peta, foto, dan rekening amplop digital. Pengguna dapat melihat pratin

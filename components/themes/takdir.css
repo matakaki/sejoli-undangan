@@ -1,0 +1,52 @@
+.invitation.serambi.takdir {
+  --invite-surface: #fffbf3;
+  --invite-tint: #f5ecdf;
+  --invite-action: #681a30;
+  --invite-ink: #152340;
+}
+.takdir .serambi-stage { background: var(--invite-surface); }
+.takdir .serambi-stage .invite-kicker { color: var(--invite-action); }
+.takdir .serambi-cover { background: linear-gradient(transparent, var(--invite-surface) 40%); }
+.takdir .serambi-progress .done, .takdir .serambi-progress i { background: var(--invite-action); }
+.takdir .serambi-progress span { background: #e0c8be; }
+.takdir .story-film { z-index: -3; }
+.takdir-album, .takdir-album > div {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.takdir-album {
+  overflow: hidden;
+  z-index: -2;
+  background: var(--invite-surface);
+  perspective: 180cqw;
+  transition: opacity 1.25s;
+}
+.takdir [data-film="true"] .takdir-album[data-illustrated="false"] { opacity: 0; }
+.takdir [data-film="true"][data-shot="steps"] .takdir-album { opacity: 0; background: transparent; }
+.takdir [data-film="true"] [data-image="langkah"] { opacity: 0; }
+.takdir-album > div {
+  background: center 45% / cover no-repeat;
+  opacity: 0;
+  transform: translateZ(0);
+  transition: opacity 1.6s ease-in-out, transform 6s ease-in-out, transform-origin 6s ease-in-out;
+}
+.takdir-album [data-current="true"] { opacity: 1; transform: translateZ(15cqw); }
+.takdir [data-shot="cover"] [data-image="portrait"] {
+  background-position: center 70%;
+  transform: scale(1.19);
+  transform-origin: center 81%;
+}
+.takdir [data-shot="steps"] [data-image="langkah"] { transform: translateZ(19cqw); transform-origin: center 60%; }
+.takdir [data-shot="groom"] [data-image="pelaminan"] { transform: scale(1.45) translateX(10%); }
+.takdir [data-shot="bride"] [data-image="pelaminan"] { transform: scale(1.45) translateX(-10%); }
+.takdir [data-shot="retreat"] [data-image="lorong"] { transform: scale(1); }
+.takdir [data-shot="makkah"] [data-image="makkah"] { transform-origin: center 15%; }
+.takdir [data-shot="arrival"] [data-image="akhir"] { transform-origin: center bottom; }
+.takdir .serambi-stage:not([data-shot="cover"])::before {
+  background: linear-gradient(transparent 60%,#fffbf3ed 78%,#fffbf3 92%);
+}
+.takdir [data-paused="true"] .takdir-album > div { transition-duration: .8s,1.35s,1.35s; }
+@media (prefers-reduced-motion: reduce) {
+  .takdir-album, .takdir-album > div { transition: none; }
+}

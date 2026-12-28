@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+supabase/.temp/
+Contoh*.mp4
+film-adam/
+takengon/

@@ -1,0 +1,67 @@
+.invitation.serambi.safa {
+  --invite-surface: #fffaf6;
+  --invite-tint: #f7e9e5;
+  --invite-action: #793f4d;
+  --invite-ink: #41222b;
+}
+.safa .serambi-stage { background: var(--invite-surface); }
+.safa .serambi-stage .invite-kicker { color: var(--invite-action); }
+.safa .serambi-cover { background: linear-gradient(transparent, var(--invite-surface) 35%); }
+.safa .serambi-progress .done, .safa .serambi-progress i { background: var(--invite-action); }
+.safa .serambi-progress span { background: #dfc7c8; }
+.safa-film, .safa-film > div {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.safa-film { overflow: hidden; z-index: -2; }
+.safa .story-film { z-index: -3; }
+.safa-film > div {
+  opacity: 0;
+  background: var(--invite-surface) center 38% / cover no-repeat;
+  transition: opacity 1.55s ease-in-out, transform 7s ease-in-out, transform-origin 7s ease-in-out;
+}
+.safa-film .safa-portrait { background-image: url("/themes/safa.webp"); background-position: 50% 29%; }
+.safa-film .safa-path { background-image: url("/themes/safa-akad.webp"); }
+.safa-film .safa-gate {
+  background-image: linear-gradient(transparent 60%,var(--invite-surface) 100%),url("/themes/safa-gerbang.webp");
+  background-position: center top;
+  background-size: 100% min(72%, 100cqw), auto min(72%, 100cqw);
+}
+.safa-film .safa-devotion { background-image: url("/themes/safa-doa.webp"); }
+.safa-film .safa-dome { background-image: url("/themes/safa-kubah.webp"); }
+.safa-film .safa-makkah { background-image: url("/themes/safa-makkah.webp"); background-position: center bottom; }
+.safa [data-film="false"] .safa-portrait,
+.safa [data-film="false"]:is([data-shot="roses"],[data-shot="aisle"],[data-shot="banquet"]) .safa-path,
+.safa [data-shot="gate"] .safa-gate,
+.safa [data-shot="devotion"] .safa-devotion,
+.safa [data-shot="dome"] .safa-dome,
+.safa [data-shot="makkah"] .safa-makkah { opacity: 1; }
+.safa [data-shot="dome"] .safa-dome { transition-delay: 1.4s; }
+.safa .serambi-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  background: linear-gradient(transparent 68%,#291c1eca 90%);
+  transition: opacity 1.25s ease;
+}
+.safa [data-shot="makkah"]::before { opacity: 0; }
+.safa .serambi-stage[data-shot="makkah"]::after { opacity: 1; }
+.safa .film-title { transition: color 1.25s,text-shadow 1.25s; }
+.safa [data-shot="makkah"] .film-title { color: white; text-shadow: 0 1px 7px #321b1d; }
+@media (prefers-reduced-motion: no-preference) {
+  .safa [data-shot="gate"] .safa-gate { transform: scale(1.035); transform-origin: center top; }
+  .safa [data-shot="devotion"] .safa-devotion,
+  .safa [data-shot="dome"] .safa-dome { transform: scale(1.08); }
+  .safa [data-shot="aisle"] .safa-path { transform: scale(1.24); }
+  .safa [data-shot="bride"] .safa-portrait { transform: scale(1.65); transform-origin: 67% 33%; }
+  .safa [data-shot="groom"] .safa-portrait { transform: scale(1.65); transform-origin: 30% 33%; }
+  .safa [data-shot="makkah"] .safa-makkah { transform: scale(1.08); transform-origin: bottom; }
+}
+.safa [data-paused="true"] .safa-film > div { transition-duration: .8s,1.35s,1.35s; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .safa .safa-film > div { transition: none; }
+}
